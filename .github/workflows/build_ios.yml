@@ -1,4 +1,4 @@
-name: Build iOS IPA
+name: Build iOS IPA for AppSync
 
 on:
   push:
@@ -13,9 +13,9 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Build App via Clang
+    - name: Build App via Clang for AppSync
       run: |
-        echo "Starting clean iOS build..."
+        echo "Building WildLegacy for AppSync..."
         mkdir -p Payload/WildLegacy.app
         
         SDK_PATH=$(xcrun -sdk iphoneos --show-sdk-path)
@@ -29,11 +29,15 @@ jobs:
         
         cp Info.plist Payload/WildLegacy.app/Info.plist
         
-        zip -r WildLegacy.ipa Payload/
+        # Права на исполнение для джейлбрейка
+        chmod +x Payload/WildLegacy.app/WildLegacy
+        
+        # Упаковка в IPA
+        zip -r WildLegacy_AppSync.ipa Payload/
         ls -la
 
     - name: Upload IPA Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: WildLegacy-IPA
-        path: WildLegacy.ipa
+        name: WildLegacy-AppSync-IPA
+        path: WildLegacy_AppSync.ipa
