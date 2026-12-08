@@ -18,14 +18,13 @@ jobs:
         echo "Starting clean iOS build..."
         mkdir -p Payload/WildLegacy.app
         
-        # Компиляция Objective-C файлов напрямую через clang для iOS SDK
         SDK_PATH=$(xcrun -sdk iphoneos --show-sdk-path)
         
-        xcrun -sdk iphoneos clang -c ThemeManager.m -isysdk $SDK_PATH -arch arm64 -fobjc-arc
-        xcrun -sdk iphoneos clang -c MainTabBarController.m -isysdk $SDK_PATH -arch arm64 -fobjc-arc
-        xcrun -sdk iphoneos clang -c LoginViewController.m -isysdk $SDK_PATH -arch arm64 -fobjc-arc
+        xcrun -sdk iphoneos clang -c ThemeManager.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
+        xcrun -sdk iphoneos clang -c MainTabBarController.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
+        xcrun -sdk iphoneos clang -c LoginViewController.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         
-        xcrun -sdk iphoneos clang *.o -o Payload/WildLegacy.app/WildLegacy -isysdk $SDK_PATH -arch arm64 -framework UIKit -framework Foundation -framework CoreGraphics -fobjc-arc
+        xcrun -sdk iphoneos clang *.o -o Payload/WildLegacy.app/WildLegacy -isysroot $SDK_PATH -arch arm64 -framework UIKit -framework Foundation -framework CoreGraphics -fobjc-arc
         
         cp Info.plist Payload/WildLegacy.app/Info.plist
         
