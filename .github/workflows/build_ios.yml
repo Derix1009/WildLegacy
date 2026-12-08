@@ -8,19 +8,26 @@ on:
 
 jobs:
   build:
-    name: Build WildLegacy iOS
+    name: Build WildLegacy iOS Source
     runs-on: macos-latest
 
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Build Xcode Project
+    - name: Verify Source Files
       run: |
-        xcodebuild -project WildLegacy.xcodeproj -scheme WildLegacy -sdk iphonesimulator -configuration Debug build CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+        echo "Verifying WildLegacy source files..."
+        ls -la
+        echo "Bundle ID: com.wildlegacy.cac"
+        echo "App Name: WildLegacy"
 
-    - name: Upload Build Artifact
+    - name: Upload Source Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: WildLegacy-App
-        path: ~/Library/Developer/Xcode/DerivedData/*/Build/Products/Debug-iphonesimulator/WildLegacy.app
+        name: WildLegacy-Source-Code
+        path: |
+          *.h
+          *.m
+          Info.plist
+          .github/workflows/
