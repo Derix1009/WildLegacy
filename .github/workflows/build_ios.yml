@@ -13,51 +13,24 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Set up project structure for xcodebuild
+    - name: Build App via Clang
       run: |
-        mkdir -p WildLegacy.xcodeproj
-        cat << 'EOF' > WildLegacy.xcodeproj/project.pbxproj
-// !$*UTF8*$!
-{
-	archiveVersion = 1;
-	classes = {
-	};
-	objectVersion = 54;
-	objects = {
-		000000020000000000000001 /* ThemeManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000010000000000000001 /* ThemeManager.m */; };
-		000000040000000000000003 /* MainTabBarController.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000030000000000000003 /* MainTabBarController.m */; };
-		000000060000000000000005 /* LoginViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000050000000000000005 /* LoginViewController.m */; };
-		000000010000000000000001 /* ThemeManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ThemeManager.m; sourceTree = "<group>"; };
-		000000020000000000000002 /* ThemeManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ThemeManager.h; sourceTree = "<group>"; };
-		000000030000000000000003 /* MainTabBarController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MainTabBarController.m; sourceTree = "<group>"; };
-		000000040000000000000004 /* MainTabBarController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MainTabBarController.h; sourceTree = "<group>"; };
-		000000050000000000000005 /* LoginViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LoginViewController.m; sourceTree = "<group>"; };
-		000000060000000000000006 /* LoginViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LoginViewController.h; sourceTree = "<group>"; };
-		000000000000000000000001 /* WildLegacy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WildLegacy.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		000000000000000000000010 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		000000000000000000000020 = {isa = PBXGroup; children = (000000010000000000000001, 000000020000000000000002, 000000030000000000000003, 000000040000000000000004, 000000050000000000000005, 000000060000000000000006, 000000000000000000000001); sourceTree = "<group>"; };
-		000000000000000000000001 /* Products */ = {isa = PBXGroup; children = (000000000000000000000001); name = Products; sourceTree = "<group>"; };
-		000000000000000000000030 /* WildLegacy */ = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000040; buildPhases = (000000000000000000000050, 000000000000000000000010); buildRules = (); dependencies = (); name = WildLegacy; productName = WildLegacy; productReference = 000000000000000000000001; productType = "com.apple.product-type.application"; };
-		000000000000000000000060 /* Project object */ = {isa = PBXProject; attributes = {LastUpgradeCheck = 1430;}; buildConfigurationList = 000000000000000000000070; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = 000000000000000000000020; productRefGroup = 000000000000000000000001; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000030); };
-		000000000000000000000050 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000020000000000000001, 000000040000000000000003, 000000060000000000000005); runOnlyForDeploymentPostprocessing = 0; };
-		000000000000000000000081 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = com.wildlegacy.cac; PRODUCT_NAME = "$(TARGET_NAME)"; IPHONEOS_DEPLOYMENT_TARGET = "12.0"; INFOPLIST_FILE = "Info.plist"; CODE_SIGN_IDENTITY = ""; CODE_SIGNING_REQUIRED = NO; CODE_SIGNING_ALLOWED = NO; }; name = Debug; };
-		000000000000000000000082 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = com.wildlegacy.cac; PRODUCT_NAME = "$(TARGET_NAME)"; IPHONEOS_DEPLOYMENT_TARGET = "12.0"; INFOPLIST_FILE = "Info.plist"; CODE_SIGN_IDENTITY = ""; CODE_SIGNING_REQUIRED = NO; CODE_SIGNING_ALLOWED = NO; }; name = Release; };
-		000000000000000000000091 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; COPY_PHASE_STRIP = NO; DEBUG_INFORMATION_FORMAT = "dwarf"; GCC_OPTIMIZATION_LEVEL = 0; SDKROOT = iphoneos; }; name = Debug; };
-		000000000000000000000092 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; COPY_PHASE_STRIP = NO; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SDKROOT = iphoneos; }; name = Release; };
-		000000000000000000000040 /* Build configuration list for PBXNativeTarget "WildLegacy" */ = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000081, 000000000000000000000082); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-		000000000000000000000070 /* Build configuration list for PBXProject "WildLegacy" */ = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000091, 000000000000000000000092); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-	};
-	rootVersion = 1;
-}
-EOF
-
-    - name: Build and Package IPA (Ad-Hoc / Unsigned)
-      run: |
-        xcodebuild -project WildLegacy.xcodeproj -scheme WildLegacy -sdk iphoneos -configuration Release build CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO SYMROOT=$(pwd)/build
-        mkdir -p Payload
-        cp -r build/Release-iphoneos/WildLegacy.app Payload/
+        echo "Starting clean iOS build..."
+        mkdir -p Payload/WildLegacy.app
+        
+        # Компиляция Objective-C файлов напрямую через clang для iOS SDK
+        SDK_PATH=$(xcrun -sdk iphoneos --show-sdk-path)
+        
+        xcrun -sdk iphoneos clang -c ThemeManager.m -isysdk $SDK_PATH -arch arm64 -fobjc-arc
+        xcrun -sdk iphoneos clang -c MainTabBarController.m -isysdk $SDK_PATH -arch arm64 -fobjc-arc
+        xcrun -sdk iphoneos clang -c LoginViewController.m -isysdk $SDK_PATH -arch arm64 -fobjc-arc
+        
+        xcrun -sdk iphoneos clang *.o -o Payload/WildLegacy.app/WildLegacy -isysdk $SDK_PATH -arch arm64 -framework UIKit -framework Foundation -framework CoreGraphics -fobjc-arc
+        
+        cp Info.plist Payload/WildLegacy.app/Info.plist
+        
         zip -r WildLegacy.ipa Payload/
-        rm -rf Payload build
+        ls -la
 
     - name: Upload IPA Artifact
       uses: actions/upload-artifact@v4
