@@ -20,6 +20,7 @@ jobs:
         
         SDK_PATH=$(xcrun -sdk iphoneos --show-sdk-path)
         
+        xcrun -sdk iphoneos clang -c main.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         xcrun -sdk iphoneos clang -c ThemeManager.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         xcrun -sdk iphoneos clang -c MainTabBarController.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         xcrun -sdk iphoneos clang -c LoginViewController.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
