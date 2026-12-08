@@ -15,11 +15,12 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Upload Source Artifact
+    - name: Build Xcode Project
+      run: |
+        xcodebuild -project WildLegacy.xcodeproj -scheme WildLegacy -sdk iphonesimulator -configuration Debug build CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+
+    - name: Upload Build Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: WildLegacy-Source-Code
-        path: |
-          *.h
-          *.m
-          .github/workflows/
+        name: WildLegacy-App
+        path: ~/Library/Developer/Xcode/DerivedData/*/Build/Products/Debug-iphonesimulator/WildLegacy.app
