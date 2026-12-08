@@ -3,27 +3,27 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1A0000021A000002 /* ThemeManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000011A000001 /* ThemeManager.m */; };
-		1A0000041A000004 /* MainTabBarController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000031A000003 /* MainTabBarController.m */; };
-		1A0000061A000006 /* LoginViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000051A000005 /* LoginViewController.m */; };
+		000000020000000000000001 /* ThemeManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000010000000000000001 /* ThemeManager.m */; };
+		000000040000000000000003 /* MainTabBarController.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000030000000000000003 /* MainTabBarController.m */; };
+		000000060000000000000005 /* LoginViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000050000000000000005 /* LoginViewController.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		1A0000001A000000 /* WildLegacy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WildLegacy.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		1A0000011A000001 /* ThemeManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ThemeManager.m; sourceTree = "<group>"; };
-		1A0000021A000002 /* ThemeManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ThemeManager.h; sourceTree = "<group>"; };
-		1A0000031A000003 /* MainTabBarController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MainTabBarController.m; sourceTree = "<group>"; };
-		1A0000041A000004 /* MainTabBarController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MainTabBarController.h; sourceTree = "<group>"; };
-		1A0000051A000005 /* LoginViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LoginViewController.m; sourceTree = "<group>"; };
-		1A0000061A000006 /* LoginViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LoginViewController.h; sourceTree = "<group>"; };
+		000000000000000000000001 /* WildLegacy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WildLegacy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000010000000000000001 /* ThemeManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ThemeManager.m; sourceTree = "<group>"; };
+		000000020000000000000002 /* ThemeManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ThemeManager.h; sourceTree = "<group>"; };
+		000000030000000000000003 /* MainTabBarController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MainTabBarController.m; sourceTree = "<group>"; };
+		000000040000000000000004 /* MainTabBarController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MainTabBarController.h; sourceTree = "<group>"; };
+		000000050000000000000005 /* LoginViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LoginViewController.m; sourceTree = "<group>"; };
+		000000060000000000000006 /* LoginViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LoginViewController.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		2A0000002A000000 /* Frameworks */ = {
+		000000000000000000000010 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,23 +33,23 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		3A0000003A000000 = {
+		000000000000000000000020 = {
 			isa = PBXGroup;
 			children = (
-				1A0000011A000001 /* ThemeManager.m */,
-				1A0000021A000002 /* ThemeManager.h */,
-				1A0000031A000003 /* MainTabBarController.m */,
-				1A0000041A000004 /* MainTabBarController.h */,
-				1A0000051A000005 /* LoginViewController.m */,
-				1A0000061A000006 /* LoginViewController.h */,
-				1A0000001A000000 /* Products */,
+				000000010000000000000001 /* ThemeManager.m */,
+				000000020000000000000002 /* ThemeManager.h */,
+				000000030000000000000003 /* MainTabBarController.m */,
+				000000040000000000000004 /* MainTabBarController.h */,
+				000000050000000000000005 /* LoginViewController.m */,
+				000000060000000000000006 /* LoginViewController.h */,
+				000000000000000000000001 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		1A0000001A000000 /* Products */ = {
+		000000000000000000000001 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				1A0000001A000000 /* WildLegacy.app */,
+				000000000000000000000001 /* WildLegacy.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -57,12 +57,12 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		4A0000004A000000 /* WildLegacy */ = {
+		000000000000000000000030 /* WildLegacy */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5A0000005A000000 /* Build configuration list for PBXNativeTarget "WildLegacy" */;
+			buildConfigurationList = 000000000000000000000040 /* Build configuration list for PBXNativeTarget "WildLegacy" */;
 			buildPhases = (
-				6A0000006A000000 /* Sources */,
-				2A0000002A000000 /* Frameworks */,
+				000000000000000000000050 /* Sources */,
+				000000000000000000000010 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -70,93 +70,92 @@
 			);
 			name = WildLegacy;
 			productName = WildLegacy;
-			productReference = 1A0000001A000000 /* WildLegacy.app */;
+			productReference = 000000000000000000000001 /* WildLegacy.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		7A0000007A000000 /* Project object */ = {
+		000000000000000000000060 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 1420;
+				LastUpgradeCheck = 1430;
 			};
-			buildConfigurationList = 8A0000008A000000 /* Build configuration list for PBXProject "WildLegacy" */;
-			compatibilityVersion = "Xcode 13.0";
+			buildConfigurationList = 000000000000000000000070 /* Build configuration list for PBXProject "WildLegacy" */;
+			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
 				Base,
 			);
-			mainGroup = 3A0000003A000000;
-			productRefGroup = 1A0000001A000000 /* Products */;
+			mainGroup = 000000000000000000000020;
+			productRefGroup = 000000000000000000000001 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				4A0000004A000000 /* WildLegacy */,
+				000000000000000000000030 /* WildLegacy */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
-		6A0000006A000000 /* Sources */ = {
+		000000000000000000000050 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1A0000021A000002 /* ThemeManager.m in Sources */,
-				1A0000041A000004 /* MainTabBarController.m in Sources */,
-				1A0000061A000006 /* LoginViewController.m in Sources */,
+				000000020000000000000001 /* ThemeManager.m in Sources */,
+				000000040000000000000003 /* MainTabBarController.m in Sources */,
+				000000060000000000000005 /* LoginViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		5A0000015A000001 /* Debug */ = {
+		000000000000000000000081 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				PRODUCT_BUNDLE_IDENTIFIER = com.wildlegacy.cac;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				IPHONEOS_DEPLOYMENT_TARGET = "12.0";
+				INFOPLIST_FILE = "Info.plist";
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGNING_REQUIRED = NO;
 				CODE_SIGNING_ALLOWED = NO;
 			};
 			name = Debug;
 		};
-		5A0000025A000002 /* Release */ = {
+		000000000000000000000082 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				PRODUCT_BUNDLE_IDENTIFIER = com.wildlegacy.cac;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				IPHONEOS_DEPLOYMENT_TARGET = "12.0";
+				INFOPLIST_FILE = "Info.plist";
 				CODE_SIGN_IDENTITY = "";
 				CODE_SIGNING_REQUIRED = NO;
 				CODE_SIGNING_ALLOWED = NO;
 			};
 			name = Release;
 		};
-		8A0000018A000001 /* Debug */ = {
+		000000000000000000000091 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf";
-				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				SDKROOT = iphoneos;
 			};
 			name = Debug;
 		};
-		8A0000028A000002 /* Release */ = {
+		000000000000000000000092 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				SDKROOT = iphoneos;
@@ -166,20 +165,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		5A0000005A000000 /* Build configuration list for PBXProject "WildLegacy" */ = {
+		000000000000000000000040 /* Build configuration list for PBXNativeTarget "WildLegacy" */ = {
 			isa = XCConfigurationList;
-			buildConfigurationList = 5A0000005A000000 /* Build configuration list for PBXProject "Debug" */;
-			buildSettings = {
-				SafeItem = true;
-			};
-			name = Release;
+			buildConfigurations = (
+				000000000000000000000081 /* Debug */,
+				000000000000000000000082 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
-		8A0000008A000000 /* Build configuration list for PBXProject "WildLegacy" */ = {
-			isa = XCConfigurationList;
-			buildConfigurationList = 5A0000005A000000 /* Build configuration list for PBXProject "WildLegacy" */;
-			name = ProjectCased;
+		000000000000000000000070 /* Build configuration list for PBXProject "WildLegacy" */ = {
+			isa = XCBuildConfiguration;
+			buildConfigurations = (
+				000000000000000000000091 /* Debug */,
+				000000000000000000000092 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
-/* End XCBuildConfiguration section */
+/* End XCConfigurationList section */
 	};
 	rootVersion = 1;
 }

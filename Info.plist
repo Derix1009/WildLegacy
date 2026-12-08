@@ -1,0 +1,18 @@
+{
+  "CFBundleDevelopmentRegion": "en",
+  "CFBundleExecutable": "WildLegacy",
+  "CFBundleIdentifier": "com.wildlegacy.cac",
+  "CFBundleInfoDictionaryVersion": "6.0.0",
+  "CFBundleName": "WildLegacy",
+  "CFBundlePackageType": "APPL",
+  "CFBundleShortVersionString": "1.0",
+  "CFBundleVersion": "1",
+  "LSRequiresIPhoneOS": true,
+  "UILaunchStoryboardName": "LaunchScreen",
+  "UIRequiredDeviceCapabilities": [
+    "armv7"
+  ],
+  "UISupportedInterfaceOrientations": [
+    "UIInterfaceOrientationPortrait"
+  ]
+}
