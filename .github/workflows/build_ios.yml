@@ -1,4 +1,4 @@
-name: Build iOS App Zip
+name: Build iOS DEB Package Correctly
 
 on:
   push:
@@ -7,15 +7,23 @@ on:
     branches: [ "main", "master" ]
 
 jobs:
-  build-app:
+  build-deb:
     runs-on: macos-latest
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
 
+    - name: Install dpkg tool
+      run: |
+        if ! command -v dpkg-deb &> /dev/null; then
+            brew install dpkg
+        fi
+
     - name: Build App via Clang
       run: |
-        mkdir -p WildLegacy.app
+        mkdir -p package/Applications/WildLegacy.app
+        mkdir -p package/DEBIAN
+        
         SDK_PATH=$(xcrun -sdk iphoneos --show-sdk-path)
         
         xcrun -sdk iphoneos clang -c main.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
@@ -23,16 +31,39 @@ jobs:
         xcrun -sdk iphoneos clang -c MainTabBarController.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         xcrun -sdk iphoneos clang -c LoginViewController.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         
-        xcrun -sdk iphoneos clang *.o -o WildLegacy.app/WildLegacy -isysroot $SDK_PATH -arch arm64 -framework UIKit -framework Foundation -framework CoreGraphics -fobjc-arc
+        xcrun -sdk iphoneos clang *.o -o package/Applications/WildLegacy.app/WildLegacy -isysroot $SDK_PATH -arch arm64 -framework UIKit -framework Foundation -framework CoreGraphics -fobjc-arc
         
-        cp Info.plist WildLegacy.app/Info.plist
-        chmod +x WildLegacy.app/WildLegacy
-        
-        zip -r WildLegacy.app.zip WildLegacy.app
+        cp Info.plist package/Applications/WildLegacy.app/Info.plist
+        chmod +x package/Applications/WildLegacy.app/WildLegacy
+
+    - name: Create DEB control and postinst
+      run: |
+        cat << 'EOF' > package/DEBIAN/control
+Package: com.wildlegacy.cac
+Name: WildLegacy
+Version: 1.0
+Architecture: iphoneos-arm
+Description: Wildberries iOS Client (Skeuomorphic & Modern themes)
+Maintainer: Derix1009
+Section: Applications
+Depends: firmware (>= 12.0), mobilesubstrate
+EOF
+
+        cat << 'EOF' > package/DEBIAN/postinst
+#!/bin/sh
+uicache -p /Applications/WildLegacy.app
+killall SpringBoard
+exit 0
+EOF
+        chmod +x package/DEBIAN/postinst
+
+    - name: Build DEB package
+      run: |
+        dpkg-deb -b package WildLegacy.deb
         ls -la
 
-    - name: Upload App Zip Artifact
+    - name: Upload DEB Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: WildLegacy-App-Zip
-        path: WildLegacy.app.zip
+        name: WildLegacy-DEB
+        path: WildLegacy.deb
