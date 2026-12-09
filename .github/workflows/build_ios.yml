@@ -13,17 +13,13 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Build App via Clang & Create DEB Structure
+    - name: Build App via Clang
       run: |
-        echo "Starting clean iOS build for DEB package..."
-        
-        # 1. Создаем структуру пакета DEB (debian layout)
         mkdir -p package/Applications/WildLegacy.app
         mkdir -p package/DEBIAN
         
         SDK_PATH=$(xcrun -sdk iphoneos --show-sdk-path)
         
-        # 2. Компиляция исходников под arm64
         xcrun -sdk iphoneos clang -c main.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         xcrun -sdk iphoneos clang -c ThemeManager.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         xcrun -sdk iphoneos clang -c MainTabBarController.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
@@ -31,33 +27,27 @@ jobs:
         
         xcrun -sdk iphoneos clang *.o -o package/Applications/WildLegacy.app/WildLegacy -isysroot $SDK_PATH -arch arm64 -framework UIKit -framework Foundation -framework CoreGraphics -fobjc-arc
         
-        # 3. Копируем конфигурацию
         cp Info.plist package/Applications/WildLegacy.app/Info.plist
         chmod +x package/Applications/WildLegacy.app/WildLegacy
-        
-        # 4. Создаем управляющий файл control для DEB пакета
-        cat << 'EOF' > package/DEBIAN/control
-Package: com.wildlegacy.cac
-Name: WildLegacy
-Version: 1.0
-Architecture: iphoneos-arm
-Description: Wildberries iOS Client (Skeuomorphic & Modern themes)
-Maintainer: Derix1009 <derix@example.com>
-Author: Derix1009
-Section: Applications
-Depends: firmware (>= 12.0), mobilesubstrate
-EOF
 
-        # 5. Создаем скрипт после установки (postinst) для автоматического вызова uicache
-        cat << 'EOF' > package/DEBIAN/postinst
-#!/bin/sh
-uicache -p /Applications/WildLegacy.app
-killall SpringBoard
-exit 0
-EOF
+    - name: Create DEB control and postinst
+      run: |
+        echo "Package: com.wildlegacy.cac" > package/DEBIAN/control
+        echo "Name: WildLegacy" >> package/DEBIAN/control
+        echo "Version: 1.0" >> package/DEBIAN/control
+        echo "Architecture: iphoneos-arm" >> package/DEBIAN/control
+        echo "Description: Wildberries iOS Client" >> package/DEBIAN/control
+        echo "Maintainer: Derix1009" >> package/DEBIAN/control
+        echo "Section: Applications" >> package/DEBIAN/control
+        echo "Depends: firmware (>= 12.0), mobilesubstrate" >> package/DEBIAN/control
+
+        echo "#!/bin/sh" > package/DEBIAN/postinst
+        echo "uicache -p /Applications/WildLegacy.app" >> package/DEBIAN/postinst
+        echo "killall SpringBoard" >> package/DEBIAN/postinst
         chmod +x package/DEBIAN/postinst
 
-        # 6. Сборка DEB пакета
+    - name: Build DEB package
+      run: |
         dpkg-deb -b package WildLegacy.deb
         ls -la
 
