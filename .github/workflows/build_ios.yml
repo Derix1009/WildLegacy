@@ -1,4 +1,4 @@
-name: Build iOS IPA for AppSync
+name: Build iOS DEB Package
 
 on:
   push:
@@ -7,37 +7,62 @@ on:
     branches: [ "main", "master" ]
 
 jobs:
-  build-ipa:
+  build-deb:
     runs-on: macos-latest
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Build App via Clang for AppSync
+    - name: Build App via Clang & Create DEB Structure
       run: |
-        echo "Building WildLegacy for AppSync..."
-        mkdir -p Payload/WildLegacy.app
+        echo "Starting clean iOS build for DEB package..."
+        
+        # 1. Создаем структуру пакета DEB (debian layout)
+        mkdir -p package/Applications/WildLegacy.app
+        mkdir -p package/DEBIAN
         
         SDK_PATH=$(xcrun -sdk iphoneos --show-sdk-path)
         
+        # 2. Компиляция исходников под arm64
         xcrun -sdk iphoneos clang -c main.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         xcrun -sdk iphoneos clang -c ThemeManager.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         xcrun -sdk iphoneos clang -c MainTabBarController.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         xcrun -sdk iphoneos clang -c LoginViewController.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         
-        xcrun -sdk iphoneos clang *.o -o Payload/WildLegacy.app/WildLegacy -isysroot $SDK_PATH -arch arm64 -framework UIKit -framework Foundation -framework CoreGraphics -fobjc-arc
+        xcrun -sdk iphoneos clang *.o -o package/Applications/WildLegacy.app/WildLegacy -isysroot $SDK_PATH -arch arm64 -framework UIKit -framework Foundation -framework CoreGraphics -fobjc-arc
         
-        cp Info.plist Payload/WildLegacy.app/Info.plist
+        # 3. Копируем конфигурацию
+        cp Info.plist package/Applications/WildLegacy.app/Info.plist
+        chmod +x package/Applications/WildLegacy.app/WildLegacy
         
-        # Права на исполнение для джейлбрейка
-        chmod +x Payload/WildLegacy.app/WildLegacy
-        
-        # Упаковка в IPA
-        zip -r WildLegacy_AppSync.ipa Payload/
+        # 4. Создаем управляющий файл control для DEB пакета
+        cat << 'EOF' > package/DEBIAN/control
+Package: com.wildlegacy.cac
+Name: WildLegacy
+Version: 1.0
+Architecture: iphoneos-arm
+Description: Wildberries iOS Client (Skeuomorphic & Modern themes)
+Maintainer: Derix1009 <derix@example.com>
+Author: Derix1009
+Section: Applications
+Depends: firmware (>= 12.0), mobilesubstrate
+EOF
+
+        # 5. Создаем скрипт после установки (postinst) для автоматического вызова uicache
+        cat << 'EOF' > package/DEBIAN/postinst
+#!/bin/sh
+uicache -p /Applications/WildLegacy.app
+killall SpringBoard
+exit 0
+EOF
+        chmod +x package/DEBIAN/postinst
+
+        # 6. Сборка DEB пакета
+        dpkg-deb -b package WildLegacy.deb
         ls -la
 
-    - name: Upload IPA Artifact
+    - name: Upload DEB Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: WildLegacy-AppSync-IPA
-        path: WildLegacy_AppSync.ipa
+        name: WildLegacy-DEB
+        path: WildLegacy.deb
