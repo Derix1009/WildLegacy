@@ -1,4 +1,4 @@
-name: Build iOS DEB Package Correctly
+name: Build iOS DEB Package
 
 on:
   push:
@@ -38,23 +38,9 @@ jobs:
 
     - name: Create DEB control and postinst
       run: |
-        cat << 'EOF' > package/DEBIAN/control
-Package: com.wildlegacy.cac
-Name: WildLegacy
-Version: 1.0
-Architecture: iphoneos-arm
-Description: Wildberries iOS Client (Skeuomorphic & Modern themes)
-Maintainer: Derix1009
-Section: Applications
-Depends: firmware (>= 12.0), mobilesubstrate
-EOF
+        printf "Package: com.wildlegacy.cac\nName: WildLegacy\nVersion: 1.0\nArchitecture: iphoneos-arm\nDescription: Wildberries iOS Client\nMaintainer: Derix1009\nSection: Applications\nDepends: firmware (>= 12.0), mobilesubstrate\n" > package/DEBIAN/control
 
-        cat << 'EOF' > package/DEBIAN/postinst
-#!/bin/sh
-uicache -p /Applications/WildLegacy.app
-killall SpringBoard
-exit 0
-EOF
+        printf "#!/bin/sh\nuicache -p /Applications/WildLegacy.app\nkillall SpringBoard\nexit 0\n" > package/DEBIAN/postinst
         chmod +x package/DEBIAN/postinst
 
     - name: Build DEB package
