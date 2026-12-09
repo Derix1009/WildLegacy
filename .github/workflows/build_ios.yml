@@ -1,4 +1,4 @@
-name: Build iOS DEB Package
+name: Build iOS DEB Package Clean
 
 on:
   push:
@@ -13,11 +13,8 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Install dpkg tool
-      run: |
-        if ! command -v dpkg-deb &> /dev/null; then
-            brew install dpkg
-        fi
+    - name: Install dpkg
+      run: brew install dpkg
 
     - name: Build App via Clang
       run: |
