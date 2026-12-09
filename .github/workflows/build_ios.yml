@@ -1,4 +1,4 @@
-name: Build iOS DEB Package
+name: Build iOS App Zip
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [ "main", "master" ]
 
 jobs:
-  build-deb:
+  build-app:
     runs-on: macos-latest
     steps:
     - name: Checkout code
@@ -15,9 +15,7 @@ jobs:
 
     - name: Build App via Clang
       run: |
-        mkdir -p package/Applications/WildLegacy.app
-        mkdir -p package/DEBIAN
-        
+        mkdir -p WildLegacy.app
         SDK_PATH=$(xcrun -sdk iphoneos --show-sdk-path)
         
         xcrun -sdk iphoneos clang -c main.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
@@ -25,37 +23,16 @@ jobs:
         xcrun -sdk iphoneos clang -c MainTabBarController.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         xcrun -sdk iphoneos clang -c LoginViewController.m -isysroot $SDK_PATH -arch arm64 -fobjc-arc
         
-        xcrun -sdk iphoneos clang *.o -o package/Applications/WildLegacy.app/WildLegacy -isysroot $SDK_PATH -arch arm64 -framework UIKit -framework Foundation -framework CoreGraphics -fobjc-arc
+        xcrun -sdk iphoneos clang *.o -o WildLegacy.app/WildLegacy -isysroot $SDK_PATH -arch arm64 -framework UIKit -framework Foundation -framework CoreGraphics -fobjc-arc
         
-        cp Info.plist package/Applications/WildLegacy.app/Info.plist
-        chmod +x package/Applications/WildLegacy.app/WildLegacy
-
-    - name: Create DEB control and postinst
-      run: |
-        echo "Package: com.wildlegacy.cac" > package/DEBIAN/control
-        echo "Name: WildLegacy" >> package/DEBIAN/control
-        echo "Version: 1.0" >> package/DEBIAN/control
-        echo "Architecture: iphoneos-arm" >> package/DEBIAN/control
-        echo "Description: Wildberries iOS Client" >> package/DEBIAN/control
-        echo "Maintainer: Derix1009" >> package/DEBIAN/control
-        echo "Section: Applications" >> package/DEBIAN/control
-        echo "Depends: firmware (>= 12.0), mobilesubstrate" >> package/DEBIAN/control
-
-        echo "#!/bin/sh" > package/DEBIAN/postinst
-        echo "uicache -p /Applications/WildLegacy.app" >> package/DEBIAN/postinst
-        echo "killall SpringBoard" >> package/DEBIAN/postinst
-        chmod +x package/DEBIAN/postinst
-
-    - name: Build DEB package
-      run: |
-        if ! command -v dpkg-deb &> /dev/null; then
-            brew install dpkg
-        fi
-        dpkg-deb -b package WildLegacy.deb
+        cp Info.plist WildLegacy.app/Info.plist
+        chmod +x WildLegacy.app/WildLegacy
+        
+        zip -r WildLegacy.app.zip WildLegacy.app
         ls -la
 
-    - name: Upload DEB Artifact
+    - name: Upload App Zip Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: WildLegacy-DEB
-        path: WildLegacy.deb
+        name: WildLegacy-App-Zip
+        path: WildLegacy.app.zip
