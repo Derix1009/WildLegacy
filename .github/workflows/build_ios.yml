@@ -1,4 +1,4 @@
-name: Build iOS DEB Package Clean
+name: Build iOS DEB Package Proper
 
 on:
   push:
@@ -31,11 +31,12 @@ jobs:
         xcrun -sdk iphoneos clang *.o -o package/Applications/WildLegacy.app/WildLegacy -isysroot $SDK_PATH -arch arm64 -framework UIKit -framework Foundation -framework CoreGraphics -fobjc-arc
         
         cp Info.plist package/Applications/WildLegacy.app/Info.plist
+        cp PkgInfo package/Applications/WildLegacy.app/PkgInfo
         chmod +x package/Applications/WildLegacy.app/WildLegacy
 
     - name: Create DEB control and postinst
       run: |
-        printf "Package: com.wildlegacy.cac\nName: WildLegacy\nVersion: 1.0\nArchitecture: iphoneos-arm\nDescription: Wildberries iOS Client\nMaintainer: Derix1009\nSection: Applications\nDepends: firmware (>= 12.0), mobilesubstrate\n" > package/DEBIAN/control
+        printf "Package: com.wildlegacy.cac\nName: WildLegacy\nVersion: 1.0.1\nArchitecture: iphoneos-arm\nDescription: Wildberries iOS Client\nMaintainer: Derix1009\nSection: Applications\nDepends: firmware (>= 12.0), mobilesubstrate\n" > package/DEBIAN/control
 
         printf "#!/bin/sh\nuicache -p /Applications/WildLegacy.app\nkillall SpringBoard\nexit 0\n" > package/DEBIAN/postinst
         chmod +x package/DEBIAN/postinst
